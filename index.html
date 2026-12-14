@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#10111c">
+<title>Bangla AI Drama Studio</title>
+<style>
+:root{--bg:#0c0d16;--panel:#151725;--panel2:#1b1e30;--line:#292d43;--text:#f5f5fb;--muted:#a4a8bd;--purple:#9272ff;--cyan:#4bd8d0}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 85% 0%,#252044 0,transparent 30%),var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Noto Sans Bengali",sans-serif}
+.app{display:flex;min-height:100vh}.sidebar{width:245px;background:#111320;border-right:1px solid var(--line);padding:24px 16px;display:flex;flex-direction:column;gap:25px}.brand{display:flex;gap:11px;align-items:center;padding:0 8px}.logo{width:42px;height:42px;border-radius:13px;background:linear-gradient(135deg,#9b78ff,#4bd8d0);display:grid;place-items:center;color:#10111c;font-size:22px;font-weight:900}.brand b{display:block;font-size:14px}.brand small{color:var(--muted);font-size:11px}.navlabel{font-size:10px;color:#777d98;letter-spacing:1.5px;padding:0 12px;margin-bottom:7px}.nav{display:grid;gap:5px}.nav button{background:transparent;border:0;color:#b7bad0;text-align:left;padding:12px;border-radius:10px;font:inherit;font-size:13px;cursor:pointer}.nav button.active,.nav button:hover{background:#25233e;color:white}.nav button span{display:inline-block;width:27px}.sidebottom{margin-top:auto;color:#858aa4;font-size:11px;padding:10px}
+main{flex:1;min-width:0;padding:30px 34px 50px;max-width:1400px;margin:auto;width:100%}.top{display:flex;justify-content:space-between;align-items:center;gap:15px;margin-bottom:28px}.eyebrow{color:var(--cyan);font-size:11px;letter-spacing:1.7px;font-weight:700}.top h1{font-size:25px;margin:5px 0}.sub{color:var(--muted);font-size:13px}.avatar{width:39px;height:39px;border-radius:50%;background:#30294e;display:grid;place-items:center;border:1px solid #554a81}
+.hero{padding:27px;border:1px solid #393456;border-radius:20px;background:linear-gradient(115deg,#282044,#171c30 65%,#15313a);position:relative;overflow:hidden;margin-bottom:25px}.hero:after{content:"🎬";position:absolute;right:6%;top:15%;font-size:100px;opacity:.12}.hero h2{font-size:23px;margin:0 0 8px;max-width:560px}.hero p{color:#c0bfd4;font-size:13px;max-width:520px;line-height:1.7}.btn{border:0;border-radius:10px;padding:11px 16px;font-weight:700;font-size:12px;cursor:pointer;background:linear-gradient(135deg,#9a7bff,#6f62e9);color:white}.btn.secondary{background:#292d43;border:1px solid #3c4058}.hero .btn{margin-top:9px}
+.sectionhead{display:flex;justify-content:space-between;align-items:center;margin:27px 0 13px}.sectionhead h3{font-size:15px;margin:0}.sectionhead small{color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}.tile,.project,.stat{background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:17px}.tile{cursor:pointer;transition:.18s}.tile:hover{transform:translateY(-2px);border-color:#6655a4}.tile .ico{width:39px;height:39px;border-radius:12px;background:#292541;display:grid;place-items:center;font-size:19px;margin-bottom:13px}.tile h4{margin:0 0 5px;font-size:13px}.tile p{margin:0;color:var(--muted);font-size:11px;line-height:1.6}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.stat small{color:var(--muted);font-size:11px}.stat b{display:block;font-size:22px;margin-top:7px}
+.projects{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}.project{display:flex;gap:13px;align-items:center}.poster{width:65px;height:76px;border-radius:10px;background:linear-gradient(145deg,#49355e,#202d48);display:grid;place-items:center;font-size:27px;flex:none}.project b{font-size:13px}.project p{font-size:11px;color:var(--muted);margin:5px 0}.tag{font-size:10px;color:#83ddd4;background:#173a3a;padding:4px 7px;border-radius:20px}
+footer{margin-top:32px;color:#777d95;font-size:10px;text-align:center}
+.modalback{position:fixed;inset:0;background:#05060bc9;display:none;align-items:center;justify-content:center;padding:18px;z-index:5}.modal{width:min(480px,100%);background:#171a2a;border:1px solid #3a3d58;border-radius:18px;padding:22px}.modal h3{margin:0 0 6px}.modal p{color:var(--muted);font-size:12px}.modal label{display:block;font-size:12px;margin:14px 0 6px}.modal input,.modal select,.modal textarea{width:100%;background:#0f1120;color:white;border:1px solid #383c55;border-radius:9px;padding:11px;font:inherit;font-size:13px}.modal textarea{min-height:85px;resize:vertical}.actions{display:flex;justify-content:flex-end;gap:8px;margin-top:18px}
+.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#242940;border:1px solid #454b69;padding:11px 16px;border-radius:10px;font-size:12px;display:none;z-index:9}
+@media(max-width:850px){.sidebar{width:205px}main{padding:24px 20px}.grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:620px){.app{display:block}.sidebar{width:100%;height:auto;padding:13px 12px;border-right:0;border-bottom:1px solid var(--line);gap:12px}.brand{padding:0 4px}.navlabel,.sidebottom{display:none}.nav{display:flex;overflow:auto}.nav button{white-space:nowrap;padding:9px 10px;font-size:11px}.nav button span{width:20px}.brand small{display:none}main{padding:20px 14px 35px}.top h1{font-size:21px}.hero{padding:21px}.hero h2{font-size:19px}.hero:after{right:0;font-size:70px}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.tile{padding:13px}.projects{grid-template-columns:1fr}.stats{gap:8px}.stat{padding:12px}.stat b{font-size:18px}}
+</style>
+</head>
+<body>
+<div class="app">
+<aside class="sidebar">
+  <div class="brand"><div class="logo">▶</div><div><b>Bangla AI Drama</b><small>STUDIO · CREATOR SPACE</small></div></div>
+  <div><div class="navlabel">WORKSPACE</div><nav class="nav">
+    <button class="active" data-page="dashboard"><span>⌂</span>ড্যাশবোর্ড</button>
+    <button data-page="story"><span>✍</span>গল্প ও স্ক্রিপ্ট</button>
+    <button data-page="characters"><span>♙</span>চরিত্র স্টুডিও</button>
+    <button data-page="scenes"><span>▧</span>সিন ও ছবি</button>
+    <button data-page="video"><span>▶</span>ভিডিও স্টুডিও</button>
+    <button data-page="projects"><span>▤</span>আমার প্রজেক্ট</button>
+  </nav></div>
+  <div class="sidebottom">প্রথম সংস্করণ · Free-first build<br>© Bangla AI Drama Studio</div>
+</aside>
+<main>
+  <div class="top"><div><div class="eyebrow">YOUR CREATIVE WORKSPACE</div><h1 id="pageTitle">স্বাগতম, নির্মাতা! 👋</h1><div class="sub" id="pageSub">আজই তোমার পরবর্তী বাংলা নাটক তৈরি শুরু করো।</div></div><div class="avatar">🎬</div></div>
+  <section class="hero">
+    <div class="eyebrow">AI DRAMA CREATOR</div><h2>তোমার গল্প, এবার হবে AI বাংলা নাটক</h2>
+    <p>গল্প থেকে চরিত্র, দৃশ্য, বাংলা ভয়েস এবং ভিডিও—সবকিছু এক জায়গায় সাজাও। Automatic অথবা Manual Mode বেছে নাও।</p>
+    <button class="btn" onclick="openModal()">＋ নতুন নাটক তৈরি করো</button>
+  </section>
+  <div class="sectionhead"><h3>তোমার ক্রিয়েটর টুলস</h3><small>একটি ধাপ বেছে নাও</small></div>
+  <div class="grid">
+    <div class="tile" onclick="navTo('story')"><div class="ico">✍️</div><h4>AI Story Writer</h4><p>নতুন গল্প, চিত্রনাট্য ও সংলাপ তৈরি করো।</p></div>
+    <div class="tile" onclick="navTo('characters')"><div class="ico">🧑</div><h4>Character Studio</h4><p>নাটকের চরিত্র ও তাদের লুক পরিকল্পনা করো।</p></div>
+    <div class="tile" onclick="navTo('scenes')"><div class="ico">🎞️</div><h4>Scene Generator</h4><p>স্ক্রিপ্টকে দৃশ্য ও ইমেজ প্রম্পটে সাজাও।</p></div>
+    <div class="tile" onclick="navTo('video')"><div class="ico">🎥</div><h4>AI Video Studio</h4><p>ভিডিও ক্লিপ, ভয়েস ও লিপ-সিঙ্কের কাজ সাজাও।</p></div>
+    <div class="tile" onclick="navTo('projects')"><div class="ico">📁</div><h4>My Projects</h4><p>তোমার তৈরি ও চলমান নাটকগুলো দেখো।</p></div>
+    <div class="tile" onclick="showToast('সেটিংস ফিচার পরবর্তী সংস্করণে যুক্ত হবে।')"><div class="ico">⚙️</div><h4>Settings</h4><p>ভাষা, পছন্দ ও ভবিষ্যৎ API সেটিংস।</p></div>
+  </div>
+  <div class="sectionhead"><h3>ওয়ার্কস্পেসের অবস্থা</h3><small>এই ডিভাইসের ডেমো</small></div>
+  <div class="stats"><div class="stat"><small>মোট প্রজেক্ট</small><b id="projectCount">০</b></div><div class="stat"><small>নাটকের লক্ষ্য দৈর্ঘ্য</small><b>৫–১০ মিনিট</b></div><div class="stat"><small>তৈরির পদ্ধতি</small><b>২টি মোড</b></div></div>
+  <div class="sectionhead"><h3>সাম্প্রতিক প্রজেক্ট</h3><small>তোমার নাটক</small></div>
+  <div class="projects" id="projectList"><div class="project"><div class="poster">🎬</div><div><b>এখনো কোনো নাটক নেই</b><p>“নতুন নাটক তৈরি করো” বাটনে চাপ দিয়ে শুরু করো।</p></div></div></div>
+  <footer>Bangla AI Drama Studio · এটি প্রথম UI prototype; AI generation সংযোগ এখনো যুক্ত হয়নি।</footer>
+</main>
+</div>
+<div class="modalback" id="modalBack"><div class="modal">
+  <h3>নতুন নাটক তৈরি 🎬</h3><p>তোমার নাটকের প্রাথমিক তথ্য দাও।</p>
+  <label>নাটকের নাম</label><input id="dramaName" placeholder="যেমন: মুক্তিপত্রের রহস্য"/>
+  <label>তৈরির পদ্ধতি</label><select id="mode"><option>Automatic Mode</option><option>Manual Mode</option></select>
+  <label>গল্পের সংক্ষিপ্ত ধারণা</label><textarea id="idea" placeholder="নাটকটি কী নিয়ে, কয়েক লাইনে লেখো..."></textarea>
+  <div class="actions"><button class="btn secondary" onclick="closeModal()">বাতিল</button><button class="btn" onclick="createProject()">প্রজেক্ট তৈরি</button></div>
+</div></div>
+<div class="toast" id="toast"></div>
+<script>
+const titles={dashboard:["স্বাগতম, নির্মাতা! 👋","আজই তোমার পরবর্তী বাংলা নাটক তৈরি শুরু করো।"],story:["AI গল্প ও স্ক্রিপ্ট","তোমার নাটকের গল্প এবং সংলাপ পরিকল্পনা করো।"],characters:["চরিত্র স্টুডিও","চরিত্রের পরিচয় ও ভিজ্যুয়াল লুক সাজাও।"],scenes:["সিন ও ছবি","স্ক্রিপ্টকে ধারাবাহিক দৃশ্যে ভাগ করো।"],video:["ভিডিও স্টুডিও","ক্লিপ, ভয়েস ও সম্পাদনার পরিকল্পনা করো।"],projects:["আমার প্রজেক্ট","তোমার নাটকের প্রজেক্টগুলো এখানে থাকবে।"]};
+function navTo(page){document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===page));document.getElementById('pageTitle').textContent=titles[page][0];document.getElementById('pageSub').textContent=titles[page][1];if(page!=='dashboard')showToast(titles[page][0]+' — পরবর্তী ধাপে এই টুলটি চালু করা হবে।')}
+document.querySelectorAll('.nav button').forEach(b=>b.addEventListener('click',()=>navTo(b.dataset.page)));
+function openModal(){document.getElementById('modalBack').style.display='flex'}
+function closeModal(){document.getElementById('modalBack').style.display='none'}
+function showToast(msg){let t=document.getElementById('toast');t.textContent=msg;t.style.display='block';setTimeout(()=>t.style.display='none',2600)}
+let projects=[];try{projects=JSON.parse(localStorage.getItem('dramaProjects')||'[]')}catch(e){}
+function renderProjects(){document.getElementById('projectCount').textContent=projects.length.toLocaleString('bn-BD');let el=document.getElementById('projectList');if(!projects.length)return;el.innerHTML=projects.map(p=>`<div class="project"><div class="poster">🎬</div><div><b>${escapeHtml(p.name)}</b><p>${escapeHtml(p.mode)} · ৫–১০ মিনিট</p><span class="tag">পরিকল্পনা তৈরি</span></div></div>`).join('')}
+function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function createProject(){let name=document.getElementById('dramaName').value.trim();if(!name){showToast('নাটকের নাম লিখো।');return}projects.unshift({name,mode:document.getElementById('mode').value,idea:document.getElementById('idea').value});try{localStorage.setItem('dramaProjects',JSON.stringify(projects))}catch(e){}renderProjects();closeModal();document.getElementById('dramaName').value='';document.getElementById('idea').value='';showToast('প্রজেক্ট তৈরি হয়েছে! এটি এখন ডেমো প্রজেক্ট।')}
+renderProjects();
+</script>
+</body>
+</html>
